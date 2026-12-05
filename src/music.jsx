@@ -31,7 +31,7 @@ const tracksData = [
   },
   {
     title: "Echo",
-    genre: "House",
+    genre: "Electronic",
     cover: coverEcho,
     audio: echo
   },

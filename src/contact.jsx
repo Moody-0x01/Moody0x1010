@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './css/Contact.css';
 import cv from "./assets/cv.pdf";
-// 1. Import your image here (replace with your actual file name/path)
 import contactImg from "./assets/1782924060744.jpeg"; 
 
 export default function Contact() {
@@ -26,12 +25,13 @@ export default function Contact() {
     setStatusMessage('');
 
     try {
-      // Placeholder for your future Google Webhook endpoint / Apps Script URL
-      // await fetch('YOUR_GOOGLE_WEBHOOK_URL', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(formData)
-      // });
+      await fetch('https://script.google.com/macros/s/AKfycbxZfT3nuDucQZTqe6ZFCID1Y8fp6JqLMQqdv3z73II8enFMKUWGusEMslwOa2qfk2aO/exec', {
+        method: 'POST',
+        // text/plain prevents CORS preflight OPTIONS requests
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        // headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
 
       console.log('Form data ready for webhook:', formData);
       setStatusMessage('Message sent successfully!');
@@ -52,11 +52,20 @@ export default function Contact() {
           
           {/* Left Column: Direct Contact Info & Socials */}
           <div className="lg:col-span-5 space-y-8">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">Get in Touch</h2>
-              <p className="text-xs sm:text-sm text-neutral-400">
-                want to connect? Drop a message.
-              </p>
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-neutral-800 group">
+                <img
+                  src={contactImg}
+                  alt="Lahoucine Azmoud"
+                  className="w-full h-full object-cover grayscale-60 opacity-85 transition-all duration-500 group-hover:grayscale-50 group-hover:opacity-100"
+                />
+              </div>
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">Get in Touch</h2>
+                <p className="text-xs sm:text-sm text-neutral-400">
+                  want to connect? Drop a message.
+                </p>
+              </div>
             </div>
 
             <div className="space-y-4">
@@ -154,19 +163,131 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right Column: Subtle Square Image */}
-          <div className="lg:col-span-7 flex justify-center lg:justify-end items-center">
-            {/* aspect-square forces a 1:1 ratio. Group handles hover. */}
-            <div className="w-full max-w-sm aspect-square rounded-3xl overflow-hidden group border border-neutral-800">
-              <img 
-                src={contactImg} 
-                alt="Lahoucine Azmoud"
-                className="cursor-pointer w-full h-full object-cover 
-                      grayscale-60 opacity-80 transition-all duration-500 
-                      ease-in-out group-hover:grayscale-50 
-                      group-hover:opacity-80"
-              />
-            </div>
+          {/* Right Column: Contact Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="p-6 sm:p-8 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 space-y-5"
+            >
+              <div className="flex items-center justify-between pb-4 border-b border-neutral-800/80">
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-neutral-500">Direct Message</p>
+                  <h3 className="text-base sm:text-lg font-semibold text-white mt-0.5">Send a Note</h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  available
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    disabled={isSubmitting}
+                    required
+                    placeholder="John Doe"
+                    className="w-full px-4 py-3 rounded-xl bg-neutral-950/80 border border-neutral-800 text-xs sm:text-sm text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30 transition-all disabled:opacity-50"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    disabled={isSubmitting}
+                    required
+                    placeholder="john@example.com"
+                    className="w-full px-4 py-3 rounded-xl bg-neutral-950/80 border border-neutral-800 text-xs sm:text-sm text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30 transition-all disabled:opacity-50"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  value={formData.message}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  required
+                  placeholder="Tell me about your project, idea, or just say hi..."
+                  className="w-full px-4 py-3 rounded-xl bg-neutral-950/80 border border-neutral-800 text-xs sm:text-sm text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30 transition-all resize-y min-h-[120px] disabled:opacity-50"
+                />
+              </div>
+
+              {statusMessage && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border text-xs font-mono ${
+                    statusMessage.toLowerCase().includes('successfully')
+                      ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                      : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                  }`}
+                >
+                  {statusMessage.toLowerCase().includes('successfully') ? (
+                    <svg className="w-4 h-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                  ) : (
+                    <svg className="w-4 h-4 shrink-0 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  )}
+                  <span>{statusMessage}</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm font-semibold text-emerald-200 hover:bg-emerald-500 hover:text-black hover:border-emerald-400 active:scale-[0.99] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {isSubmitting ? (
+                  <>
+                    <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                    </svg>
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </>
+                )}
+              </button>
+            </form>
           </div>
 
         </div>
