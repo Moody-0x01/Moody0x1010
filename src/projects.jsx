@@ -6,6 +6,12 @@ import sk2 from "./assets/sk2.png";
 import sk3 from "./assets/sk3.png";
 import sk4 from "./assets/sk4.webp";
 
+import sr1 from "./assets/serums/serum4641.jpg"
+import sr2 from "./assets/serums/serum4844.jpg"
+import sr3 from "./assets/serums/serum4909.jpg"
+import sr4 from "./assets/serums/serum4940.jpg"
+import sr5 from "./assets/serums/serum5035.jpg"
+
 const projectsData = [
   {
     title: "Skilio",
@@ -18,6 +24,19 @@ const projectsData = [
       sk2,
       sk3,
       sk4,
+    ]
+  },
+  {
+    title: "serum",
+    description: "A very simple cloud file & folder sharing platform with directory uploads, media previews, and secure expiring share links.",
+    link: "https://github.com/Moody-0x01/serum",
+    technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "SQLModel"],
+    images: [
+      sr1,
+      sr2,
+      sr3,
+      sr4,
+      sr5
     ]
   },
   {
