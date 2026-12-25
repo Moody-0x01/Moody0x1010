@@ -6,17 +6,25 @@ import Reveal from './comps/Reveal.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
-import sk0 from './assets/sk0.png';
-import sk1 from './assets/sk1.png';
-import sk2 from './assets/sk2.png';
-import sk3 from './assets/sk3.png';
-import sk4 from './assets/sk4.webp';
+import sk1 from './assets/sk/screenshot_20261225_181008.jpg';
+import sk2 from './assets/sk/screenshot_20261225_181139.jpg';
+import sk3 from './assets/sk/screenshot_20261225_181210.jpg';
+import sk4 from './assets/sk/screenshot_20261225_181232.jpg';
+import sk5 from './assets/sk/screenshot_20261225_181246.jpg';
+import sk6 from './assets/sk/screenshot_20261225_181301.jpg';
+import sk7 from './assets/sk/screenshot_20261225_181429.jpg';
+import sk8 from './assets/sk/screenshot_20261225_181440.jpg';
+import sk9 from './assets/sk/sk2.png';
+import sk10 from './assets/sk/sk3.png';
+import sk11 from './assets/sk/sk4.webp';
 
-import sr1 from './assets/serums/serum4641.jpg';
-import sr2 from './assets/serums/serum4844.jpg';
-import sr3 from './assets/serums/serum4909.jpg';
-import sr4 from './assets/serums/serum4940.jpg';
-import sr5 from './assets/serums/serum5035.jpg';
+import sr1 from './assets/serums/serum174414.jpg';
+import sr2 from './assets/serums/serum174501.jpg';
+import sr3 from './assets/serums/serum175907.jpg';
+import sr4 from './assets/serums/serum175917.jpg';
+import sr5 from './assets/serums/serum175926.jpg';
+import sr6 from './assets/serums/serum4909.jpg';
+import sr7 from './assets/serums/serum5035.jpg';
 
 const projectsData = [
   {
@@ -29,7 +37,7 @@ const projectsData = [
     link: 'https://skilio.works/',
     linkLabel: 'Live Site',
     technologies: ['React 19', 'FastAPI', 'Python', 'Redis', 'SQLAlchemy', 'Tailwind', 'Docker'],
-    images: [sk0, sk1, sk2, sk3, sk4],
+    images: [sk1, sk2, sk3, sk4, sk5, sk6, sk7, sk8, sk9, sk10, sk11],
     featured: true,
   },
   {
@@ -42,7 +50,7 @@ const projectsData = [
     link: 'https://serumlol.live/',
     linkLabel: 'Live Site',
     technologies: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLModel'],
-    images: [sr1, sr2, sr3, sr4, sr5],
+    images: [sr1, sr2, sr3, sr4, sr5, sr6, sr7],
   },
   {
     id: 'webserv',
