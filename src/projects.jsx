@@ -29,7 +29,7 @@ const projectsData = [
   {
     title: "serum",
     description: "A very simple cloud file & folder sharing platform with directory uploads, media previews, and secure expiring share links.",
-    link: "https://github.com/Moody-0x01/serum",
+    link: "https://serumlol.live/",
     technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "SQLModel"],
     images: [
       sr1,
