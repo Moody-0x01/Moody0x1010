@@ -6,3 +6,85 @@
   -moz-osx-font-smoothing: grayscale;
   letter-spacing: -0.02em;
 }
+
+/* Vibrant, high-contrast emerald CTAs (both themes) */
+.contact-cta-resume {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  box-shadow: 0 12px 28px -12px rgba(16, 185, 129, 0.45);
+}
+
+.contact-cta-resume:hover {
+  background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+  border-color: rgba(110, 231, 183, 0.7);
+  box-shadow: 0 16px 34px -12px rgba(16, 185, 129, 0.6);
+  transform: translateY(-1px);
+}
+
+.contact-cta-icon {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.contact-cta-resume:hover .contact-cta-icon {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+.contact-cta-kicker {
+  color: rgba(236, 253, 245, 0.85);
+}
+
+.contact-cta-title {
+  color: #ffffff;
+}
+
+.contact-cta-badge {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.contact-cta-send {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -12px rgba(16, 185, 129, 0.45);
+}
+
+.contact-cta-send:hover:not(:disabled) {
+  background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+  border-color: rgba(110, 231, 183, 0.65);
+  box-shadow: 0 16px 32px -10px rgba(16, 185, 129, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Crisp availability pill */
+.contact-available-pill {
+  background-color: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.contact-available-dot {
+  background-color: #10b981;
+}
+
+html[data-theme="light"] .contact-available-pill {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(5, 150, 105, 0.4);
+  color: #047857;
+}
+
+html[data-theme="light"] .contact-available-dot {
+  background-color: #059669;
+}
+
+/* Ensure crisp white text inside vibrant CTAs in light mode */
+html[data-theme="light"] .contact-cta-resume,
+html[data-theme="light"] .contact-cta-send {
+  box-shadow: 0 10px 24px -10px rgba(5, 150, 105, 0.5);
+}
+
+html[data-theme="light"] .contact-cta-resume:hover,
+html[data-theme="light"] .contact-cta-send:hover:not(:disabled) {
+  box-shadow: 0 14px 30px -10px rgba(5, 150, 105, 0.65);
+}

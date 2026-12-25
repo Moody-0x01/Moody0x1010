@@ -104,6 +104,7 @@ const projectsData = [
 const categories = ['All', 'Full-Stack', 'Systems', 'Tools'];
 
 function handleCardMouseMove(e) {
+  if (e.pointerType === 'touch') return;
   const rect = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
   e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
@@ -136,20 +137,16 @@ function ProjectCard({ project, index, isFeatured = false, onOpenLightbox }) {
     <div className="space-y-3">
       <div
         onClick={handleStageClick}
-        className={`relative overflow-hidden rounded-xl bg-neutral-950 border border-neutral-800/80 aspect-video cursor-zoom-in group/stage`}
+        className="relative overflow-hidden rounded-xl bg-neutral-950 border border-neutral-800/80 aspect-video cursor-zoom-in group/stage"
       >
-        {images.map((imgUrl, imgIdx) => (
-          <img
-            key={imgUrl}
-            src={imgUrl}
-            alt={`${project.title} screenshot ${imgIdx + 1}`}
-            loading="lazy"
-            className={`gallery-slide absolute inset-0 w-full h-full object-cover object-center ${imgIdx === activeSlide
-                ? 'opacity-100 scale-100 group-hover/stage:scale-[1.03]'
-                : 'opacity-0 scale-[1.02] pointer-events-none'
-              }`}
-          />
-        ))}
+        <img
+          key={images[activeSlide]}
+          src={images[activeSlide]}
+          alt={`${project.title} screenshot ${activeSlide + 1}`}
+          loading="lazy"
+          decoding="async"
+          className="animate-slide-in w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover/stage:scale-[1.03]"
+        />
 
         {/* Subtle bottom vignette */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent opacity-80" />
@@ -157,13 +154,13 @@ function ProjectCard({ project, index, isFeatured = false, onOpenLightbox }) {
         {/* Slide counter & expand hint */}
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
           {hasMultiple ? (
-            <span className="px-2 py-0.5 rounded-md bg-black/65 border border-white/10 backdrop-blur-md text-[10px] tracking-widest text-neutral-300">
+            <span className="px-2 py-0.5 rounded-md bg-black/75 border border-white/10 text-[10px] tracking-widest text-neutral-300">
               {String(activeSlide + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
             </span>
           ) : (
             <span />
           )}
-          <span className="px-2 py-1 rounded-md bg-black/65 border border-white/10 backdrop-blur-md text-[10px] text-neutral-300 opacity-0 group-hover/stage:opacity-100 transition-opacity duration-300 flex items-center gap-1">
+          <span className="px-2 py-1 rounded-md bg-black/75 border border-white/10 text-[10px] text-neutral-300 opacity-0 group-hover/stage:opacity-100 transition-opacity duration-200 flex items-center gap-1">
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
             </svg>
@@ -178,7 +175,7 @@ function ProjectCard({ project, index, isFeatured = false, onOpenLightbox }) {
               type="button"
               onClick={prevSlide}
               aria-label={`Previous ${project.title} screenshot`}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 border border-white/10 backdrop-blur-md text-neutral-200 hover:text-white hover:bg-black/85 hover:border-white/25 flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover/stage:opacity-100 transition-all duration-200 cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/75 border border-white/10 text-neutral-200 hover:text-white hover:bg-black/90 hover:border-white/25 flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover/stage:opacity-100 transition-all duration-200 cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -188,7 +185,7 @@ function ProjectCard({ project, index, isFeatured = false, onOpenLightbox }) {
               type="button"
               onClick={nextSlide}
               aria-label={`Next ${project.title} screenshot`}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 border border-white/10 backdrop-blur-md text-neutral-200 hover:text-white hover:bg-black/85 hover:border-white/25 flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover/stage:opacity-100 transition-all duration-200 cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/75 border border-white/10 text-neutral-200 hover:text-white hover:bg-black/90 hover:border-white/25 flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover/stage:opacity-100 transition-all duration-200 cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
@@ -197,7 +194,7 @@ function ProjectCard({ project, index, isFeatured = false, onOpenLightbox }) {
 
             {/* Bottom pagination dots */}
             <div
-              className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 border border-white/10 backdrop-blur-md"
+              className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 border border-white/10"
               onClick={(e) => e.stopPropagation()}
             >
               {images.map((_, dotIdx) => (
@@ -207,8 +204,8 @@ function ProjectCard({ project, index, isFeatured = false, onOpenLightbox }) {
                   onClick={() => setActiveSlide(dotIdx)}
                   aria-label={`Go to screenshot ${dotIdx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${dotIdx === activeSlide
-                      ? 'w-5 bg-white'
-                      : 'w-1.5 bg-white/35 hover:bg-white/65'
+                    ? 'w-5 bg-white'
+                    : 'w-1.5 bg-white/35 hover:bg-white/65'
                     }`}
                 />
               ))}
@@ -227,8 +224,8 @@ function ProjectCard({ project, index, isFeatured = false, onOpenLightbox }) {
               onClick={() => setActiveSlide(thumbIdx)}
               aria-label={`Show ${project.title} preview ${thumbIdx + 1}`}
               className={`relative shrink-0 w-20 sm:w-24 aspect-video rounded-lg overflow-hidden border transition-all duration-200 cursor-pointer ${thumbIdx === activeSlide
-                  ? 'border-white/70 opacity-100 ring-1 ring-white/25'
-                  : 'border-neutral-800/80 opacity-45 hover:opacity-80 hover:border-neutral-600'
+                ? 'border-white/70 opacity-100 ring-1 ring-white/25'
+                : 'border-neutral-800/80 opacity-45 hover:opacity-80 hover:border-neutral-600'
                 }`}
             >
               <img
@@ -247,7 +244,7 @@ function ProjectCard({ project, index, isFeatured = false, onOpenLightbox }) {
   if (isFeatured) {
     return (
       <article
-        onMouseMove={handleCardMouseMove}
+        onPointerMove={handleCardMouseMove}
         className="project-card md:col-span-2 group rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-neutral-700/90 hover:bg-neutral-900/60 p-5 sm:p-7 overflow-hidden"
       >
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
@@ -321,7 +318,7 @@ function ProjectCard({ project, index, isFeatured = false, onOpenLightbox }) {
 
   return (
     <article
-      onMouseMove={handleCardMouseMove}
+      onPointerMove={handleCardMouseMove}
       className="project-card group rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-neutral-700/90 hover:bg-neutral-900/60 p-5 flex flex-col justify-between gap-5 overflow-hidden"
     >
       <div className="relative z-10 flex flex-col gap-5">
@@ -390,7 +387,6 @@ export default function Projects() {
   const [lightbox, setLightbox] = useState(null); // { project, index }
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
-  const glowRef = useRef(null);
   const hasMountedRef = useRef(false);
 
   const filteredProjects =
@@ -398,34 +394,7 @@ export default function Projects() {
       ? projectsData
       : projectsData.filter((p) => p.category === activeCategory);
 
-  // Subtle ambient glow parallax on scroll
-  useEffect(() => {
-    const glow = glowRef.current;
-    const section = sectionRef.current;
-    if (!glow || !section) return;
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.to(glow, {
-        y: 120,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  // GSAP staggered reveal on scroll & smooth entrance on category filter change
+  // Fast GPU-composited GSAP card fade-ins (opacity + transform only, no blur)
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
@@ -445,41 +414,36 @@ export default function Projects() {
       if (isFilterChange) {
         gsap.fromTo(
           cards,
-          { autoAlpha: 0, y: 26, scale: 0.97, filter: 'blur(4px)' },
+          { autoAlpha: 0, y: 16 },
           {
             autoAlpha: 1,
             y: 0,
-            scale: 1,
-            filter: 'blur(0px)',
-            duration: 0.55,
-            stagger: 0.06,
-            ease: 'power3.out',
-            clearProps: 'filter,transform',
+            duration: 0.4,
+            stagger: 0.05,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity,visibility',
           }
         );
       } else {
         gsap.fromTo(
           cards,
-          { autoAlpha: 0, y: 44, scale: 0.97, filter: 'blur(6px)' },
+          { autoAlpha: 0, y: 24 },
           {
             autoAlpha: 1,
             y: 0,
-            scale: 1,
-            filter: 'blur(0px)',
-            duration: 0.8,
-            stagger: 0.1,
-            ease: 'power3.out',
-            clearProps: 'filter,transform',
+            duration: 0.55,
+            stagger: 0.07,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity,visibility',
             scrollTrigger: {
               trigger: grid,
-              start: 'top 84%',
+              start: 'top 88%',
               once: true,
+              fastScrollEnd: true,
             },
           }
         );
       }
-
-      ScrollTrigger.refresh();
     }, gridRef);
 
     return () => ctx.revert();
@@ -530,11 +494,10 @@ export default function Projects() {
       id="projects"
       className="relative py-24 sm:py-28 bg-[#0a0a0a] text-neutral-100 px-6 border-t border-neutral-900 overflow-hidden"
     >
-      {/* Subtle background ambience */}
+      {/* Subtle static ambient glow (radial gradient instead of expensive blur-3xl) */}
       <div
-        ref={glowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[360px] rounded-full bg-white/[0.03] blur-3xl will-change-transform"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[360px] projects-ambient-glow"
       />
 
       <div className="relative max-w-6xl mx-auto">
@@ -568,8 +531,8 @@ export default function Projects() {
                   type="button"
                   onClick={() => setActiveCategory(cat)}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${isActive
-                      ? 'bg-white text-black shadow-sm'
-                      : 'text-neutral-400 hover:text-white hover:bg-neutral-800/70'
+                    ? 'bg-white text-black shadow-sm'
+                    : 'text-neutral-400 hover:text-white hover:bg-neutral-800/70'
                     }`}
                 >
                   <span>{cat}</span>
@@ -700,8 +663,8 @@ export default function Projects() {
                     onClick={() => setLightbox((prev) => ({ ...prev, index: idx }))}
                     aria-label={`Select screenshot ${idx + 1}`}
                     className={`shrink-0 w-16 aspect-video rounded-md overflow-hidden border transition-all cursor-pointer ${idx === lightbox.index
-                        ? 'border-white opacity-100'
-                        : 'border-neutral-800 opacity-45 hover:opacity-80'
+                      ? 'border-white opacity-100'
+                      : 'border-neutral-800 opacity-45 hover:opacity-80'
                       }`}
                   >
                     <img

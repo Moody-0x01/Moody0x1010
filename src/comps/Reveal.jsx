@@ -4,16 +4,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * GPU-composited scroll fade-in reveal (opacity + transform only, no blur repaints).
+ */
 export default function Reveal({
   children,
   className = '',
   delay = 0,
-  duration = 0.85,
-  y = 32,
-  blur = 6,
-  scale = 0.985,
+  duration = 0.55,
+  y = 20,
   once = true,
-  start = 'top 88%',
+  start = 'top 90%',
 }) {
   const ref = useRef(null);
 
@@ -33,30 +34,26 @@ export default function Reveal({
         {
           autoAlpha: 0,
           y,
-          scale,
-          filter: blur ? `blur(${blur}px)` : 'none',
         },
         {
           autoAlpha: 1,
           y: 0,
-          scale: 1,
-          filter: 'blur(0px)',
           duration,
           delay: delay / 1000,
-          ease: 'power3.out',
-          clearProps: 'filter,transform',
+          ease: 'power2.out',
+          clearProps: 'transform,opacity,visibility',
           scrollTrigger: {
             trigger: node,
             start,
             once,
-            toggleActions: once ? 'play none none none' : 'play none none reverse',
+            fastScrollEnd: true,
           },
         }
       );
     }, ref);
 
     return () => ctx.revert();
-  }, [blur, delay, duration, once, scale, start, y]);
+  }, [delay, duration, once, start, y]);
 
   return (
     <div ref={ref} className={className}>

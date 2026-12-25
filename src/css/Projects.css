@@ -7,48 +7,64 @@
   );
 }
 
-/* Interactive cursor-tracking spotlight card */
+/* Zero-cost radial ambience (replaces heavy blur-3xl layer) */
+.projects-ambient-glow {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+/* Interactive cursor-tracking spotlight card (hover-capable pointers only) */
 .project-card {
   position: relative;
   --mx: 50%;
   --my: 50%;
   transition:
-    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 350ms ease,
-    background-color 350ms ease,
-    box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 250ms ease,
+    background-color 250ms ease;
 }
 
-.project-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 400ms ease;
-  background: radial-gradient(
-    520px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.065),
-    transparent 45%
-  );
-  z-index: 1;
+@media (hover: hover) and (pointer: fine) {
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+    background: radial-gradient(
+      460px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.06),
+      transparent 45%
+    );
+    z-index: 1;
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+  }
 }
 
-.project-card:hover::before {
-  opacity: 1;
+/* Lightweight slide swap animation */
+@keyframes slideIn {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.project-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
-}
-
-/* Smooth crossfade slide images */
-.gallery-slide {
-  transition:
-    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+.animate-slide-in {
+  animation: slideIn 260ms ease-out both;
 }
 
 /* Lightbox animations */
@@ -64,20 +80,20 @@
 @keyframes lightboxZoom {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(8px);
+    transform: scale(0.96);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: scale(1);
   }
 }
 
 .animate-lightbox-bg {
-  animation: lightboxFade 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: lightboxFade 180ms ease-out forwards;
 }
 
 .animate-lightbox-panel {
-  animation: lightboxZoom 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: lightboxZoom 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Hide scrollbar for thumbnail strip while keeping scrollability */

@@ -5,6 +5,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+function isDesktopFinePointer() {
+  if (typeof window === 'undefined') return false;
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isWide = window.innerWidth >= 1024;
+  return hasFinePointer && isWide;
+}
+
 export default function SmoothScroll({ children }) {
   const progressRef = useRef(null);
 
@@ -15,25 +22,29 @@ export default function SmoothScroll({ children }) {
 
     if (prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      lerp: 0.08,
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
-      anchors: false,
-    });
+    const enableLenis = isDesktopFinePointer();
+    let lenis = null;
+    let updateLenis = null;
 
-    // Keep ScrollTrigger synced with Lenis scroll position
-    lenis.on('scroll', ScrollTrigger.update);
+    if (enableLenis) {
+      lenis = new Lenis({
+        lerp: 0.12,
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 1.0,
+      });
 
-    const updateLenis = (time) => {
-      lenis.raf(time * 1000);
-    };
+      lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add(updateLenis);
-    gsap.ticker.lagSmoothing(0);
+      updateLenis = (time) => {
+        lenis.raf(time * 1000);
+      };
 
-    // Smooth top scroll progress bar
+      gsap.ticker.add(updateLenis);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // Lightweight GPU-composited scroll progress bar (transform only)
     const progressTween = progressRef.current
       ? gsap.to(progressRef.current, {
           scaleX: 1,
@@ -42,12 +53,12 @@ export default function SmoothScroll({ children }) {
             trigger: document.documentElement,
             start: 'top top',
             end: 'bottom bottom',
-            scrub: 0.15,
+            scrub: true,
           },
         })
       : null;
 
-    // Smoothly scroll anchor links using Lenis
+    // Smooth anchor navigation (Lenis on desktop, native smooth on mobile)
     const handleAnchorClick = (e) => {
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
@@ -57,7 +68,11 @@ export default function SmoothScroll({ children }) {
 
       if (hash === '#') {
         e.preventDefault();
-        lenis.scrollTo(0, { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 0.9, easing: (t) => 1 - Math.pow(1 - t, 3) });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
         return;
       }
 
@@ -65,26 +80,29 @@ export default function SmoothScroll({ children }) {
       if (!target) return;
 
       e.preventDefault();
-      lenis.scrollTo(target, {
-        offset: -64,
-        duration: 1.25,
-        easing: (t) => 1 - Math.pow(1 - t, 4),
-      });
+      if (lenis) {
+        lenis.scrollTo(target, {
+          offset: -64,
+          duration: 0.95,
+          easing: (t) => 1 - Math.pow(1 - t, 3),
+        });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     };
 
     document.addEventListener('click', handleAnchorClick);
 
-    // Refresh ScrollTrigger once assets/fonts settle
     const refreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 300);
+    }, 250);
 
     return () => {
       window.clearTimeout(refreshTimer);
       document.removeEventListener('click', handleAnchorClick);
       progressTween?.kill();
-      gsap.ticker.remove(updateLenis);
-      lenis.destroy();
+      if (updateLenis) gsap.ticker.remove(updateLenis);
+      lenis?.destroy();
     };
   }, []);
 

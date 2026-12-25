@@ -110,23 +110,23 @@ export default function Contact() {
               <a 
                 href={cv} 
                 download="Lahoucine_Azmoud_CV.pdf"
-                className="group flex items-center justify-between p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 via-emerald-900/20 to-neutral-900/40 border border-emerald-500/30 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-500/10 active:scale-[0.99] transition-all duration-300"
+                className="contact-cta-resume group flex items-center justify-between p-4 rounded-xl active:scale-[0.99] transition-all duration-300"
               >
                 <div className="flex items-center gap-4">
-                  <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 group-hover:bg-emerald-500 group-hover:text-black group-hover:border-emerald-400 transition-all duration-300">
+                  <div className="contact-cta-icon p-2.5 rounded-lg transition-all duration-300">
                     <svg className="w-4 h-4 transform group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                   </div>
                   <div>
-                    <p className="text-[10px] font-mono uppercase tracking-wider text-emerald-400/80">Resume / CV</p>
-                    <p className="text-xs sm:text-sm font-semibold text-emerald-200 group-hover:text-emerald-100 transition-colors">
+                    <p className="contact-cta-kicker text-[10px] font-mono uppercase tracking-wider">Resume / CV</p>
+                    <p className="contact-cta-title text-xs sm:text-sm font-semibold transition-colors">
                       Download Resume
                     </p>
                   </div>
                 </div>
 
-                <div className="text-xs font-mono text-emerald-400/60 group-hover:text-emerald-400 transition-colors pr-2">
+                <div className="contact-cta-badge text-xs font-mono font-semibold pr-2 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   PDF ↗
                 </div>
               </a>
@@ -174,8 +174,8 @@ export default function Contact() {
                   <p className="text-[10px] font-mono uppercase tracking-wider text-neutral-500">Direct Message</p>
                   <h3 className="text-base sm:text-lg font-semibold text-white mt-0.5">Send a Note</h3>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="contact-available-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold">
+                  <span className="contact-available-dot w-1.5 h-1.5 rounded-full animate-pulse" />
                   available
                 </span>
               </div>
@@ -268,7 +268,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm font-semibold text-emerald-200 hover:bg-emerald-500 hover:text-black hover:border-emerald-400 active:scale-[0.99] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="contact-cta-send w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold active:scale-[0.99] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

@@ -21,45 +21,35 @@ export default function Hero() {
 
     if (prefersReducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      // Staggered entrance timeline
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    const isDesktop =
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      window.innerWidth >= 1024;
 
-      tl.from('.hero-stagger', {
-        y: 28,
+    const ctx = gsap.context(() => {
+      // Fast, GPU-composited entrance (opacity + transform only, no blur)
+      gsap.from('.hero-stagger', {
+        y: 20,
         autoAlpha: 0,
-        filter: 'blur(6px)',
-        duration: 0.85,
-        stagger: 0.09,
-        clearProps: 'filter,transform',
+        duration: 0.6,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity,visibility',
       });
 
       if (orbRef.current) {
         gsap.from(orbRef.current, {
-          scale: 0.88,
+          scale: 0.92,
           autoAlpha: 0,
-          duration: 1.2,
+          duration: 0.85,
           ease: 'power2.out',
-        });
-
-        // Gentle scrub parallax as you scroll past the hero
-        gsap.to(orbRef.current, {
-          y: 110,
-          scale: 0.94,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
+          clearProps: 'transform,opacity,visibility',
         });
       }
 
-      if (contentRef.current) {
-        gsap.to(contentRef.current, {
-          y: -48,
-          autoAlpha: 0.2,
+      // Only run scroll-scrubbed parallax on desktop fine-pointer devices
+      if (isDesktop && orbRef.current) {
+        gsap.to(orbRef.current, {
+          y: 72,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
@@ -85,14 +75,14 @@ export default function Hero() {
       {/* Perfectly Centered Orb Wrapper */}
       <div
         ref={orbRef}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 w-full max-w-[700px] aspect-square flex items-center justify-center pointer-events-none will-change-transform"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 w-full max-w-[700px] aspect-square flex items-center justify-center pointer-events-none"
       >
         <Orb
           hoverIntensity={1.39}
           rotateOnHover={false}
           hue={80}
           forceHoverState={false}
-          backgroundColor="#ca0000ff"
+          // backgroundColor="#ca0000ff"
           height={700}
         />
       </div>
@@ -102,7 +92,7 @@ export default function Hero() {
 
       <div
         ref={contentRef}
-        className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center will-change-transform"
+        className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center"
       >
         {/* Status / Availability Badge */}
         <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-[11px] font-mono font-medium text-neutral-300 mb-8 backdrop-blur-md shadow-inner">

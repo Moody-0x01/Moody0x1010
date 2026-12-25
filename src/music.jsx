@@ -21,46 +21,52 @@ const tracksData = [
     title: "0010",
     genre: "Psy Trance",
     cover: cover0010,
-    audio: track0010
+    audio: track0010,
+    accent: "violet"
   },
   {
     title: "Don't Trust Me",
     genre: "Drum & Bass",
     cover: coverDontTrustMe,
-    audio: dontTrustMe
+    audio: dontTrustMe,
+    accent: "crimson"
   },
   {
     title: "Echo",
     genre: "Electronic",
     cover: coverEcho,
-    audio: echo
+    audio: echo,
+    accent: "steel"
   },
   {
     title: "I Blame Me",
     genre: "Ambient",
     cover: coverIBlameMe,
-    audio: iBlameMe
+    audio: iBlameMe,
+    accent: "rose"
   },
   {
     title: "Snaps",
     genre: "Jersey/Dance/Electronic",
     cover: coverSnaps,
-    audio: snaps
+    audio: snaps,
+    accent: "coral"
   },
   {
     title: "Spoon Head",
     genre: "Jersey/House/Electronic",
     cover: coverSpoonHead,
-    audio: spoonHead
+    audio: spoonHead,
+    accent: "meadow"
   }
 ];
 
 export default function Music() {
   const [currentTrack, setCurrentTrack] = useState(null);
-  const [isPlaying,    setIsPlaying   ] = useState(false);
-  const [progress,     setProgress    ] = useState(0);
-  const [duration,     setDuration    ] = useState(0);
-  const [volume,       setVolume      ] = useState(1);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
 
   const audioRef = useRef(null);
 
@@ -135,7 +141,7 @@ export default function Music() {
 
   return (
     <section id="music" className="py-24 bg-[#0a0a0a] text-neutral-100 px-6 border-t border-neutral-900 font-sans pb-32">
-      
+
       {currentTrack && (
         <audio
           ref={audioRef}
@@ -162,23 +168,22 @@ export default function Music() {
             const isThisPlaying = currentTrack?.audio === track.audio && isPlaying;
 
             return (
-              <div 
+              <div
                 key={index}
-                className={`group relative bg-neutral-900/50 border rounded-2xl p-4 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-md hover:shadow-xl hover:shadow-black/80 ${
-                  isThisPlaying 
-                    ? 'border-neutral-500 bg-neutral-900/80 shadow-lg shadow-white/5' 
-                    : 'border-neutral-800/80 hover:border-neutral-700/80'
-                }`}
+                data-accent={track.accent}
+                className={`music-card group relative border rounded-2xl p-4 transition-all duration-300 flex flex-col justify-between overflow-hidden ${isThisPlaying
+                    ? 'is-playing'
+                    : ''
+                  }`}
               >
                 {/* Artwork Container */}
                 <div className="relative aspect-square rounded-xl overflow-hidden mb-4 bg-neutral-950 border border-neutral-700/60 sm:border-neutral-800/60 shadow-inner flex items-center justify-center">
                   {track.cover ? (
-                    <img 
-                      src={track.cover} 
-                      alt={track.title} 
-                      className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
-                        isThisPlaying ? 'opacity-100 scale-105' : 'opacity-95 sm:opacity-85 group-hover:opacity-100'
-                      }`}
+                    <img
+                      src={track.cover}
+                      alt={track.title}
+                      className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${isThisPlaying ? 'opacity-100 scale-105' : 'opacity-95 sm:opacity-85 group-hover:opacity-100'
+                        }`}
                     />
                   ) : (
                     <div className="text-neutral-700">
@@ -191,14 +196,13 @@ export default function Music() {
                   {/* Play/Pause Overlay - Permanent mini indicator on mobile, full hover on desktop */}
                   <button
                     onClick={() => handleSelectTrack(track)}
-                    className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${
-                      isThisPlaying 
-                        ? 'bg-black/40 backdrop-blur-[2px] opacity-100' 
+                    className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${isThisPlaying
+                        ? 'bg-black/40 backdrop-blur-[2px] opacity-100'
                         : 'bg-black/20 sm:bg-black/40 sm:backdrop-blur-[2px] opacity-100 sm:opacity-0 sm:group-hover:opacity-100'
-                    }`}
+                      }`}
                     aria-label={isThisPlaying ? "Pause" : "Play"}
                   >
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 sm:bg-white text-black flex items-center justify-center shadow-xl transform group-hover:scale-105 active:scale-95 transition-all">
+                    <div className="music-play-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0a0a0a] text-white border border-white/15 flex items-center justify-center shadow-xl transform group-hover:scale-105 active:scale-95 transition-all">
                       {isThisPlaying ? (
                         <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                           <rect x="6" y="4" width="4" height="16" rx="1" />
@@ -231,15 +235,15 @@ export default function Music() {
 
       {/* Subtle Floating Player Bar */}
       {currentTrack && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-neutral-800/80 px-4 sm:px-6 py-2.5 shadow-2xl">
+        <div className="music-player-bar fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-neutral-800/80 px-4 sm:px-6 py-2.5 shadow-2xl">
           <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 h-10">
-            
+
             {/* 1. Cover + Track Info */}
             <div className="flex items-center gap-3 min-w-[120px] sm:min-w-[180px] max-w-[200px] flex-shrink-0">
               {currentTrack.cover && (
-                <img 
-                  src={currentTrack.cover} 
-                  alt={currentTrack.title} 
+                <img
+                  src={currentTrack.cover}
+                  alt={currentTrack.title}
                   className="w-8 h-8 rounded-md object-cover border border-neutral-700 flex-shrink-0 shadow-sm"
                 />
               )}
@@ -258,7 +262,7 @@ export default function Music() {
               <span className="text-[10px] font-mono text-neutral-500 w-7 text-right flex-shrink-0">
                 {formatTime(progress)}
               </span>
-              <input 
+              <input
                 type="range"
                 min="0"
                 max={duration || 0}
@@ -272,9 +276,9 @@ export default function Music() {
             </div>
 
             {/* 3. Play / Pause Button */}
-            <button 
+            <button
               onClick={() => handleSelectTrack(currentTrack)}
-              className="p-2 rounded-full bg-white text-black hover:scale-105 transition-transform flex-shrink-0 shadow-sm"
+              className="music-player-play-btn p-2 rounded-full bg-[#0a0a0a] text-white border border-white/15 hover:scale-105 transition-transform flex-shrink-0 shadow-sm cursor-pointer"
               aria-label={isPlaying ? "Pause" : "Play"}
             >
               {isPlaying ? (
@@ -291,7 +295,7 @@ export default function Music() {
 
             {/* 4. Volume Slider */}
             <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
-              <button 
+              <button
                 onClick={toggleMute}
                 className="text-neutral-500 hover:text-neutral-300 transition-colors"
                 aria-label="Toggle Mute"
@@ -312,7 +316,7 @@ export default function Music() {
                   </svg>
                 )}
               </button>
-              <input 
+              <input
                 type="range"
                 min="0"
                 max="1"
@@ -324,7 +328,7 @@ export default function Music() {
             </div>
 
             {/* 5. Close Button */}
-            <button 
+            <button
               onClick={() => {
                 if (audioRef.current) audioRef.current.pause();
                 setCurrentTrack(null);
