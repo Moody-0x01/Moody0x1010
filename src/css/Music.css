@@ -76,6 +76,20 @@
   --card-border-active: rgba(125, 211, 252, 0.55);
 }
 
+.music-card[data-accent="nebula"] {
+  --card-tint: rgba(192, 132, 252, 0.14);
+  --card-tint-strong: rgba(56, 189, 248, 0.2);
+  --card-border: rgba(216, 180, 254, 0.22);
+  --card-border-active: rgba(103, 232, 249, 0.55);
+}
+
+.music-card[data-accent="celestial"] {
+  --card-tint: rgba(56, 189, 248, 0.12);
+  --card-tint-strong: rgba(224, 242, 254, 0.22);
+  --card-border: rgba(125, 211, 252, 0.22);
+  --card-border-active: rgba(186, 230, 253, 0.6);
+}
+
 /* Light theme soft pastel artwork-matched cards */
 html[data-theme="light"] .music-card {
   background:
@@ -139,6 +153,20 @@ html[data-theme="light"] .music-card[data-accent="meadow"] {
   --card-tint-strong: rgba(56, 189, 248, 0.24);
   --card-border: rgba(22, 163, 74, 0.22);
   --card-border-active: rgba(2, 132, 199, 0.52);
+}
+
+html[data-theme="light"] .music-card[data-accent="nebula"] {
+  --card-tint: rgba(192, 132, 252, 0.14);
+  --card-tint-strong: rgba(56, 189, 248, 0.2);
+  --card-border: rgba(168, 85, 247, 0.25);
+  --card-border-active: rgba(14, 165, 233, 0.52);
+}
+
+html[data-theme="light"] .music-card[data-accent="celestial"] {
+  --card-tint: rgba(56, 189, 248, 0.12);
+  --card-tint-strong: rgba(165, 180, 252, 0.22);
+  --card-border: rgba(56, 189, 248, 0.26);
+  --card-border-active: rgba(2, 132, 199, 0.55);
 }
 
 /* Black play/pause buttons with crisp white icon in both themes */

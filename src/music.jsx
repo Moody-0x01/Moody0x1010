@@ -8,6 +8,8 @@ import echo from './assets/music/echo.mp3';
 import iBlameMe from './assets/music/I blame me.mp3';
 import snaps from './assets/music/snaps.mp3';
 import spoonHead from './assets/music/spoon_head.mp3';
+import iLove from './assets/music/I love.mp3';
+import skyIsNotTheLimit from './assets/music/skyisnotthelimit.mp3';
 
 import cover0010 from './assets/music/artworks-xRMvZAy34qmYojQ2-x7Z3Kg-t500x500.png';
 import coverDontTrustMe from './assets/music/artworks-roBwafp6oQzmt5T1-knWk6Q-t500x500.png';
@@ -15,6 +17,9 @@ import coverEcho from './assets/music/artworks-mW2n3KE5g4mnplAP-7oSPqQ-t500x500.
 import coverIBlameMe from './assets/music/artworks-dRx69JhF0DJstS0h-zo795Q-t500x500.png';
 import coverSnaps from './assets/music/artworks-jwjDUovYdXlovnrt-GSkGWw-t500x500.png';
 import coverSpoonHead from './assets/music/artworks-zCxsy0KcViwyLyYB-B69SSg-t500x500.png';
+import coverILove from './assets/music/I-Love.png';
+import coverSkyIsNotTheLimit from './assets/music/skyisnotthelimit.png';
+
 
 const tracksData = [
   {
@@ -58,6 +63,20 @@ const tracksData = [
     cover: coverSpoonHead,
     audio: spoonHead,
     accent: "meadow"
+  },
+  {
+    title: "I love",
+    genre: "Indie/Hip-Hop",
+    cover: coverILove,
+    audio: iLove,
+    accent: "nebula"
+  },
+  {
+    title: "skyisnotthelimit",
+    genre: "Ambient/Atmospheric/Angelic",
+    cover: coverSkyIsNotTheLimit,
+    audio: skyIsNotTheLimit,
+    accent: "celestial"
   }
 ];
 
@@ -172,8 +191,8 @@ export default function Music() {
                 key={index}
                 data-accent={track.accent}
                 className={`music-card group relative border rounded-2xl p-4 transition-all duration-300 flex flex-col justify-between overflow-hidden ${isThisPlaying
-                    ? 'is-playing'
-                    : ''
+                  ? 'is-playing'
+                  : ''
                   }`}
               >
                 {/* Artwork Container */}
@@ -197,8 +216,8 @@ export default function Music() {
                   <button
                     onClick={() => handleSelectTrack(track)}
                     className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${isThisPlaying
-                        ? 'bg-black/40 backdrop-blur-[2px] opacity-100'
-                        : 'bg-black/20 sm:bg-black/40 sm:backdrop-blur-[2px] opacity-100 sm:opacity-0 sm:group-hover:opacity-100'
+                      ? 'bg-black/40 backdrop-blur-[2px] opacity-100'
+                      : 'bg-black/20 sm:bg-black/40 sm:backdrop-blur-[2px] opacity-100 sm:opacity-0 sm:group-hover:opacity-100'
                       }`}
                     aria-label={isThisPlaying ? "Pause" : "Play"}
                   >
