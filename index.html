@@ -1,12 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/Moody0x1010/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>portfolio</title>
-    <script type="module" crossorigin src="/Moody0x1010/assets/index-0Qy7R40c.js"></script>
-    <link rel="stylesheet" crossorigin href="/Moody0x1010/assets/index-0fGeqL86.css">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/Moody0x1010/assets/index-DYBcG-rh.js"></script>
+    <link rel="stylesheet" crossorigin href="/Moody0x1010/assets/index-B5Rt-R30.css">
   </head>
   <body>
     <div id="root"></div>
