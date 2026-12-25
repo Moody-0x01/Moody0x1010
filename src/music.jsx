@@ -287,7 +287,8 @@ export default function Music() {
                 max={duration || 0}
                 value={progress}
                 onChange={handleSeek}
-                className="w-full h-1 bg-neutral-800 rounded-lg cursor-pointer appearance-none accent-white hover:bg-neutral-700 transition-colors"
+                style={{ '--range-progress': `${duration ? (progress / duration) * 100 : 0}%` }}
+                className="music-range w-full h-1 rounded-lg cursor-pointer appearance-none"
               />
               <span className="text-[10px] font-mono text-neutral-500 w-7 flex-shrink-0">
                 {formatTime(duration)}
@@ -342,7 +343,8 @@ export default function Music() {
                 step="0.01"
                 value={volume}
                 onChange={handleVolumeChange}
-                className="w-16 h-1 bg-neutral-800 rounded-lg cursor-pointer appearance-none accent-white hover:bg-neutral-700 transition-colors"
+                style={{ '--range-progress': `${volume * 100}%` }}
+                className="music-range w-16 h-1 rounded-lg cursor-pointer appearance-none"
               />
             </div>
 

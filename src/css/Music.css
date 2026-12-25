@@ -191,7 +191,27 @@ html[data-theme="light"] .music-player-bar {
   box-shadow: 0 -10px 30px -18px rgba(15, 23, 42, 0.18) !important;
 }
 
-/* Minimal Custom Webkit Range Slider Styling */
+/* Minimal Custom Range Slider with Progress Trail */
+.music-range {
+  --range-progress: 0%;
+  --range-fill: #ffffff;
+  --range-track: #262626;
+  background: linear-gradient(
+    to right,
+    var(--range-fill) 0%,
+    var(--range-fill) var(--range-progress),
+    var(--range-track) var(--range-progress),
+    var(--range-track) 100%
+  );
+  border-radius: 9999px;
+  outline: none;
+}
+
+html[data-theme="light"] .music-range {
+  --range-fill: #111111;
+  --range-track: #dfdfd9;
+}
+
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
