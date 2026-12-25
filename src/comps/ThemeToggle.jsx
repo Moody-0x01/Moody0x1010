@@ -13,6 +13,12 @@ export default function ThemeToggle({ className = '' }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     window.localStorage.setItem('theme', theme);
+
+    const schemeMeta = document.getElementById('color-scheme-meta');
+    if (schemeMeta) schemeMeta.setAttribute('content', `only ${theme}`);
+
+    const colorMeta = document.getElementById('theme-color-meta');
+    if (colorMeta) colorMeta.setAttribute('content', theme === 'light' ? '#f6f6f4' : '#0a0a0a');
   }, [theme]);
 
   const toggleTheme = () => {
@@ -31,9 +37,8 @@ export default function ThemeToggle({ className = '' }) {
     >
       {/* Sun Icon (shown in dark mode to switch to light) */}
       <svg
-        className={`w-4 h-4 transition-all duration-300 ${
-          isLight ? 'opacity-0 rotate-90 scale-50 absolute' : 'opacity-100 rotate-0 scale-100'
-        }`}
+        className={`w-4 h-4 transition-all duration-300 ${isLight ? 'opacity-0 rotate-90 scale-50 absolute' : 'opacity-100 rotate-0 scale-100'
+          }`}
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -48,9 +53,8 @@ export default function ThemeToggle({ className = '' }) {
 
       {/* Moon Icon (shown in light mode to switch to dark) */}
       <svg
-        className={`w-4 h-4 transition-all duration-300 ${
-          isLight ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50 absolute'
-        }`}
+        className={`w-4 h-4 transition-all duration-300 ${isLight ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50 absolute'
+          }`}
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"

@@ -4,12 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta id="color-scheme-meta" name="color-scheme" content="only dark" />
+    <meta id="theme-color-meta" name="theme-color" content="#0a0a0a" />
+    <meta name="supported-color-schemes" content="dark light" />
     <title>portfolio</title>
     <script>
       (function () {
         try {
           var t = localStorage.getItem('theme');
-          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+          var theme = t === 'light' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var schemeMeta = document.getElementById('color-scheme-meta');
+          if (schemeMeta) schemeMeta.setAttribute('content', 'only ' + theme);
+          var colorMeta = document.getElementById('theme-color-meta');
+          if (colorMeta) colorMeta.setAttribute('content', theme === 'light' ? '#f6f6f4' : '#0a0a0a');
         } catch (e) {}
       })();
     </script>
